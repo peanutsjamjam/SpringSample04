@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SpringSample04</title>
+</head>
+<body>
+	<hmain>
+		<h1>SpringSample04</h1>
+
+		<p>SpringSample03 の WarekiService を使って、西暦を和暦に直します。</p>
+
+		<p>
+			<span th:text="${date}">2026-11-25</span> は
+			<strong th:text="${wareki}">令和8年11月25日</strong> です。
+		</p>
+
+		<form th:action="@{/}" method="get">
+			<label for="date">日付</label>
+			<input type="date" id="date" name="date" th:value="${date}">
+			<button type="submit">変換</button>
+		</form>
+
+		<p>
+			<span th:text="${foo}">foo</span>
+		</p>
+	</main>
+</body>
+</html>
