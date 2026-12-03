@@ -4,27 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SpringSample04</title>
+<!-- static/style.css を読み込む。@{/style.css} は /style.css という URL になる -->
+<link rel="stylesheet" th:href="@{/style.css}">
 </head>
 <body>
-	<hmain>
+	<main>
 		<h1>SpringSample04</h1>
 
-		<p>SpringSample03 の WarekiService を使って、西暦を和暦に直します。</p>
-
-		<p>
-			<span th:text="${date}">2026-11-25</span> は
-			<strong th:text="${wareki}">令和8年11月25日</strong> です。
-		</p>
-
-		<form th:action="@{/}" method="get">
-			<label for="date">日付</label>
-			<input type="date" id="date" name="date" th:value="${date}">
-			<button type="submit">変換</button>
-		</form>
-
-		<p>
-			<span th:text="${foo}">foo</span>
-		</p>
+		<ul>
+			<li><a th:href="@{/wareki-test}">wareki-test</a> … 西暦を和暦に直す</li>
+			<li><a th:href="@{/thymeleaf-test01}">thymeleaf-test01</a> … Thymeleaf の練習（足し算）</li>
+			<li><a th:href="@{/thymeleaf-test02}">thymeleaf-test02</a> … Thymeleaf の練習（掛け算）</li>
+		</ul>
 	</main>
 </body>
 </html>

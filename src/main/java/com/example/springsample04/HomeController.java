@@ -20,10 +20,17 @@ public class HomeController {
 		this.warekiService = warekiService;
 	}
 
-	// http://localhost:8080/ で呼ばれる。templates/index.html を表示する。
-	// 日付を指定しなければ今日の日付を使う。 例: http://localhost:8080/?date=2019-05-01
+	// http://localhost:8084/ で呼ばれる。templates/index.html を表示する。
+	// 各ページへのリンクを並べただけのページ。
 	@GetMapping("/")
-	public String index(
+	public String index() {
+		return "index";
+	}
+
+	// http://localhost:8084/wareki-test で呼ばれる。templates/wareki-test.html を表示する。
+	// 日付を指定しなければ今日の日付を使う。 例: http://localhost:8084/wareki-test?date=2019-05-01
+	@GetMapping("/wareki-test")
+	public String warekiTest(
 			@RequestParam(name = "date", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date,
 			Model model) {
 		LocalDate target = (date != null) ? date : LocalDate.now();
@@ -31,7 +38,7 @@ public class HomeController {
 		String s = warekiService.toWareki(target);
 		model.addAttribute("wareki", s);
 		model.addAttribute("foo", warekiService.foo(s));
-		return "index";
+		return "wareki-test";
 	}
 
 }

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>thymeleaf-test01 - SpringSample04</title>
+<!-- static/style.css を読み込む。@{/style.css} は /style.css という URL になる -->
+<link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+	<main>
+		<h1>thymeleaf-test01</h1>
+
+		<p>Thymeleaf の練習用のページです。</p>
+
+		<div>
+			<!--
+			  th:action … 送信先。method="post" なので、ThymeleafTest01Controller の @PostMapping が呼ばれる。
+			  th:field="*{tx_num1}" … id・name・value をまとめて付ける（どれも tx_num1 になる）。
+			  type="number" … 数字だけを入力できる欄。
+			-->
+			<form id="thymeleafTest01Form" th:action="@{/thymeleaf-test01}" th:object="${thymeleafTest01Form}" method="post">
+				<div class="field-name">数 1:</div>
+				<div class="field-input"><input type="number" th:field="*{tx_num1}" /></div>
+				<div class="field-name">数 2:</div>
+				<div class="field-input"><input type="number" th:field="*{tx_num2}" /></div>
+				<div class="field-name">&nbsp;</div>
+				<div class="field-input"><button type="submit">計算</button></div>
+				<!--
+				  合計の欄は最初から表示しておく。計算の前は model に sum が無いので、中は空になる。
+				  readonly … 見るだけで、書き換えられない欄。
+				  textarea は value 属性ではなく、タグの中身が値になるので、th:text で入れる。
+				-->
+				<div class="field-name">合計:</div>
+				<div class="field-input"><textarea id="tx_sum" rows="1" readonly th:text="${sum}"></textarea></div>
+			</form>
+		</div>
+		<!--
+		  th:replace … この div を、thymeleaf-sub01.html の中の fragment「sub」で置き換える。
+		  ~{テンプレート名 :: fragment 名} と書く。テンプレート名に .html は付けない。
+		-->
+		<div th:replace="~{thymeleaf-sub01 :: sub}">ここが fragment に置き換わる</div>
+
+		<p><a th:href="@{/}">トップへ戻る</a></p>
+	</main>
+</body>
+</html>

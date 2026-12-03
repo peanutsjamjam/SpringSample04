@@ -1,0 +1,135 @@
+@charset "UTF-8";
+
+/*
+ * static の下のファイルは、そのままの名前で配信される。
+ * このファイルは http://localhost:8084/style.css になる。
+ */
+
+/* ---- ダークモードの色使い ---- */
+
+/*
+ * 色は :root（ページ全体）に変数として定義し、下の各ルールから var(--名前) で使う。
+ * 色を変えたいときは、ここの値だけを直せばよい。
+ * color-scheme: dark … ブラウザが用意する部品（スクロールバー、日付の入力欄など）も暗い色にする。
+ */
+:root {
+	color-scheme: dark;
+	--bg: #1e1e1e;          /* ページの背景 */
+	--text: #e0e0e0;        /* 文字 */
+	--link: #8ab4f8;        /* リンク */
+	--link-visited: #c58af9; /* 開いたことのあるリンク */
+	--input-bg: #2d2d2d;    /* 入力欄・ボタンの背景 */
+	--border: #555555;      /* 入力欄・ボタンの枠線 */
+	--error: #ff8a80;       /* 入力エラー */
+	--message: #81c995;     /* 登録できたときなどのメッセージ */
+}
+
+body {
+	background-color: var(--bg);
+	color: var(--text);
+}
+
+a {
+	color: var(--link);
+}
+
+a:visited {
+	color: var(--link-visited);
+}
+
+input,
+textarea,
+button {
+	background-color: var(--input-bg);
+	color: var(--text);
+	border: 1px solid var(--border);
+	border-radius: 3px;
+	padding: 2px 6px;
+}
+
+/* ---- 入力フォームの並べ方 ---- */
+
+/*
+ * 項目名（first name: など）。
+ * float: left … 左に寄せ、後ろに続く入力欄の div を右隣に回り込ませる。
+ * clear: left … 前の行の回り込みを打ち切り、項目名が必ず新しい行の先頭から始まるようにする。
+ * width       … 項目名の幅をそろえて、入力欄の左端を縦にそろえる。
+ */
+.field-name {
+	float: left;
+	clear: left;
+	width: 7em;
+	line-height: 2;
+}
+
+/* 入力欄。項目名の右隣に並ぶ。line-height を項目名と同じにして、行の高さをそろえる。 */
+.field-input {
+	line-height: 2;
+}
+
+/* 入力エラーのメッセージ。入力欄の下に、入力欄の左端とそろえて出す（7em は項目名の幅）。 */
+.field-error {
+	clear: left;
+	margin-left: 7em;
+	color: var(--error);
+}
+
+/* 入力エラーのある入力欄（th:errorclass で付く） */
+input.input-error {
+	border-color: var(--error);
+}
+
+/*
+ * メッセージを出す場所。
+ * min-height … 中が空のときも 1 行ぶんの高さを取っておく
+ *              （指定しないと高さが 0 になり、メッセージが出たときに下の部分が動く）。
+ */
+.message {
+	color: var(--message);
+	min-height: 1.5em;
+}
+
+/*
+ * 入力欄（input）とテキストエリア（textarea）を同じ大きさにする。
+ * box-sizing: border-box … width・height に、枠線と内側の余白も含める（含め方をそろえる）。
+ * font: inherit … 文字の種類と大きさをページの文字と同じにする
+ *                 （指定しないと input と textarea で別々の文字になり、大きさがずれる）。
+ */
+input,
+textarea {
+	box-sizing: border-box;
+	width: 12em;
+	height: 1.8em;
+	font: inherit;
+}
+
+/*
+ * テキストエリア。
+ * vertical-align: middle … 行の中で上下の中央に置く（指定しないと、項目名より下にずれる）。
+ * resize: none … 右下をドラッグして大きさを変えられないようにする。
+ * line-height … 1 行の高さを、欄の内側の高さ（1.8em から枠線と余白の 6px を引いたもの）に合わせ、
+ *               文字が input と同じく上下の中央に来るようにする。
+ * overflow: hidden / white-space: nowrap … 1 行だけの欄として使うので、折り返しもスクロールバーも出さない。
+ */
+textarea {
+	vertical-align: middle;
+	resize: none;
+	line-height: calc(1.8em - 6px);
+	overflow: hidden;
+	white-space: nowrap;
+}
+
+/*
+ * type="number" の入力欄の右端に出る、数を増減するつまみ（▲▼）を消す。
+ * 上の 2 つは Chrome・Safari・Edge 用、下は Firefox 用の書き方。
+ */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+	-webkit-appearance: none;
+	margin: 0;
+}
+
+input[type="number"] {
+	-moz-appearance: textfield;
+	appearance: textfield;
+}
