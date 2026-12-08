@@ -13,7 +13,7 @@ import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.test.web.servlet.MockMvc;
 
 /**
- * SpringSample03 の WarekiService が本当に読み込まれて、画面に和暦が出ることを確かめる。
+ * トップページと thymeleaf-test01 のページが表示されることを確かめる。
  */
 @SpringBootTest
 @AutoConfigureMockMvc
@@ -23,24 +23,9 @@ class HomePageTests {
 	MockMvc mockMvc;
 
 	@Test
-	void 指定した日付が和暦で表示される() throws Exception {
-		mockMvc.perform(get("/wareki-test").param("date", "2019-05-01"))
-				.andExpect(status().isOk())
-				.andExpect(content().string(containsString("令和1年5月1日")));
-	}
-
-	@Test
-	void 日付を指定しなくても表示される() throws Exception {
-		mockMvc.perform(get("/wareki-test"))
-				.andExpect(status().isOk())
-				.andExpect(content().string(containsString("年")));
-	}
-
-	@Test
 	void トップページに各ページへのリンクがある() throws Exception {
 		mockMvc.perform(get("/"))
 				.andExpect(status().isOk())
-				.andExpect(content().string(containsString("href=\"/wareki-test\"")))
 				.andExpect(content().string(containsString("href=\"/thymeleaf-test01\"")))
 				.andExpect(content().string(containsString("href=\"/thymeleaf-test02\"")));
 	}

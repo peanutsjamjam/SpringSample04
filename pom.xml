@@ -12,18 +12,11 @@
 	<artifactId>SpringSample04</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 	<name>SpringSample04</name>
-	<description>SpringSample03 の部品を使う Web アプリ</description>
+	<description>Thymeleaf の練習用 Web アプリ</description>
 	<properties>
 		<java.version>21</java.version>
 	</properties>
 	<dependencies>
-		<!-- SpringSample03 で作った部品。groupId / artifactId / version は SpringSample03 の pom.xml と合わせる -->
-		<dependency>
-			<groupId>com.example</groupId>
-			<artifactId>SpringSample03</artifactId>
-			<version>0.0.1-SNAPSHOT</version>
-		</dependency>
-
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-thymeleaf</artifactId>
