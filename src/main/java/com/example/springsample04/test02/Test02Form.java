@@ -1,13 +1,13 @@
-package com.example.springsample04.thymeleaftest01;
+package com.example.springsample04.test02;
 
 /**
- * thymeleaf-test01.html の form（th:object="${thymeleafTest01Form}"）で入力する 2 つの数。
+ * test02.html の form（th:object="${test02Form}"）で入力する 2 つの数。
  * テンプレートでは *{tx_num1}、*{tx_num2} で取り出す。
  *
  * 送信された値は、Spring が setter で入れる（文字列 "12" は Integer の 12 に直してくれる）。
  * 空欄のまま送信されたときは null になる。
  */
-public class ThymeleafTest01Form {
+public class Test02Form {
 
 	private Integer tx_num1;
 

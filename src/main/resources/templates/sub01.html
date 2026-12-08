@@ -2,34 +2,35 @@
 <html lang="ja" xmlns:th="http://www.thymeleaf.org">
 <head>
 <meta charset="UTF-8">
-<title>thymeleaf-sub01</title>
+<title>sub01</title>
 </head>
 <body>
 	<!--
 	  th:fragment="sub" … この div に sub という名前を付ける。
-	  他のテンプレートから ~{thymeleaf-sub01 :: sub} と書くと、この div だけが取り込まれる
+	  他のテンプレートから ~{sub01 :: sub} と書くと、この div だけが取り込まれる
 	  （このファイルの html や body などの外側は取り込まれない）。
-	  id は、送信の結果でこの div を丸ごと差し替えるときの目印（thymeleaf-sub01.js が使う）。
+	  id は、送信の結果でこの div を丸ごと差し替えるときの目印（sub01.js が使う）。
+	  class="sub-fragment" … 子画面の全体を四角い枠で囲む（style.css）。
 	-->
-	<div th:fragment="sub" id="thymeleafSub01">
-		<p>これは thymeleaf-sub01.html の fragment（sub）です。</p>
+	<div th:fragment="sub" id="sub01" class="sub-fragment">
+		<p>これは sub01.html の fragment（sub）です。</p>
 
 		<!--
-		  登録できたときに、コントローラが入れたメッセージを出す場所。
+		  フルネームを作れたときに、コントローラが入れたメッセージを出す場所。
 		  最初から（空で）表示しておく。メッセージが無いときは、th:text が中身を空にする。
 		-->
-		<p class="message" id="thymeleafSub01Message" th:text="${thymeleafSub01Message}"></p>
+		<p class="message" id="sub01Message" th:text="${sub01Message}"></p>
 
 		<div>
 			<!--
-			  th:object="${thymeleafSub01Form}" … model にこの名前で入っているオブジェクトを使う。
+			  th:object="${sub01Form}" … model にこの名前で入っているオブジェクトを使う。
 			  th:field を使う form では、この名前のオブジェクトが必ず model に入っていなければならない。
 			  入っていないと「Neither BindingResult nor plain target object for bean name
-			  'thymeleafSub01Form' available as request attribute」というエラーになる。
-			  親の画面を表示するときは ThymeleafSub01Advice が、
-			  送信されたときは ThymeleafSub01Controller が model に入れている。
+			  'sub01Form' available as request attribute」というエラーになる。
+			  親の画面を表示するときは Sub01Advice が、
+			  送信されたときは Sub01Controller が model に入れている。
 			-->
-			<form id="thymeleafSub01Form" th:action="@{/thymeleaf-sub01}" th:object="${thymeleafSub01Form}" method="post">
+			<form id="sub01Form" th:action="@{/sub01}" th:object="${sub01Form}" method="post">
 				<!--
 				  th:field="*{tx_fname}" … name・value（と、書いていなければ id）をまとめて付ける。
 				  ここでは親の画面の入力欄と id が重ならないように、id は自分で書いている。
@@ -43,12 +44,12 @@
 				<div class="field-input"><input id="tx_subLname" th:field="*{tx_lname}" th:errorclass="input-error" /></div>
 				<div class="field-error" th:if="${#fields.hasErrors('tx_lname')}" th:errors="*{tx_lname}">エラー</div>
 				<div class="field-name">&nbsp;</div>
-				<div class="field-input"><button type="submit">登録</button></div>
+				<div class="field-input"><button type="submit">フルネームの作成</button></div>
 			</form>
 		</div>
 
 		<!-- 送信をページの移動なしで行い、返ってきた fragment でこの div を差し替えるスクリプト -->
-		<script th:src="@{/thymeleaf-sub01.js}"></script>
+		<script th:src="@{/sub01.js}"></script>
 	</div>
 </body>
 </html>

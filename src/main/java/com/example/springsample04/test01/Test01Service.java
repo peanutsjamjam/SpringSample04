@@ -1,12 +1,12 @@
-package com.example.springsample04.thymeleaftest01;
+package com.example.springsample04.test01;
 
 import org.springframework.stereotype.Service;
 
 /**
- * thymeleaf-test01 のページの処理（計算）。
+ * test01 のページの処理（計算）。
  */
 @Service
-public class ThymeleafTest01Service {
+public class Test01Service {
 
 	/**
 	 * 2 つの数の合計を返す。空欄（null）は 0 として扱う。

@@ -13,7 +13,7 @@ import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.test.web.servlet.MockMvc;
 
 /**
- * トップページと thymeleaf-test01 のページが表示されることを確かめる。
+ * トップページと test01 のページが表示されることを確かめる。
  */
 @SpringBootTest
 @AutoConfigureMockMvc
@@ -26,28 +26,28 @@ class HomePageTests {
 	void トップページに各ページへのリンクがある() throws Exception {
 		mockMvc.perform(get("/"))
 				.andExpect(status().isOk())
-				.andExpect(content().string(containsString("href=\"/thymeleaf-test01\"")))
-				.andExpect(content().string(containsString("href=\"/thymeleaf-test02\"")));
+				.andExpect(content().string(containsString("href=\"/test01\"")))
+				.andExpect(content().string(containsString("href=\"/test02\"")));
 	}
 
 	@Test
-	void thymeleafTest01のページが表示される() throws Exception {
-		mockMvc.perform(get("/thymeleaf-test01"))
+	void test01のページが表示される() throws Exception {
+		mockMvc.perform(get("/test01"))
 				.andExpect(status().isOk())
-				.andExpect(content().string(containsString("thymeleaf-test01")));
+				.andExpect(content().string(containsString("test01")));
 	}
 
 	@Test
-	void thymeleafTest01を開いたときは合計の欄が空で表示される() throws Exception {
-		mockMvc.perform(get("/thymeleaf-test01"))
+	void test01を開いたときは合計の欄が空で表示される() throws Exception {
+		mockMvc.perform(get("/test01"))
 				.andExpect(status().isOk())
 				.andExpect(content().string(containsString("name=\"tx_num1\"")))
 				.andExpect(content().string(containsString("<textarea id=\"tx_sum\" rows=\"1\" readonly></textarea>")));
 	}
 
 	@Test
-	void thymeleafTest01で2つの数を送信すると合計が表示される() throws Exception {
-		mockMvc.perform(post("/thymeleaf-test01").param("tx_num1", "12").param("tx_num2", "30"))
+	void test01で2つの数を送信すると合計が表示される() throws Exception {
+		mockMvc.perform(post("/test01").param("tx_num1", "12").param("tx_num2", "30"))
 				.andExpect(status().isOk())
 				.andExpect(content().string(containsString("<textarea id=\"tx_sum\" rows=\"1\" readonly>42</textarea>")))
 				.andExpect(content().string(containsString("value=\"12\"")))
@@ -55,17 +55,17 @@ class HomePageTests {
 	}
 
 	@Test
-	void thymeleafTest01で空欄は0として計算される() throws Exception {
-		mockMvc.perform(post("/thymeleaf-test01").param("tx_num1", "").param("tx_num2", "-5"))
+	void test01で空欄は0として計算される() throws Exception {
+		mockMvc.perform(post("/test01").param("tx_num1", "").param("tx_num2", "-5"))
 				.andExpect(status().isOk())
 				.andExpect(content().string(containsString("<textarea id=\"tx_sum\" rows=\"1\" readonly>-5</textarea>")));
 	}
 
 	@Test
-	void thymeleafTest01にsubのfragmentが取り込まれる() throws Exception {
-		mockMvc.perform(get("/thymeleaf-test01"))
+	void test01にsubのfragmentが取り込まれる() throws Exception {
+		mockMvc.perform(get("/test01"))
 				.andExpect(status().isOk())
-				.andExpect(content().string(containsString("thymeleaf-sub01.html の fragment")));
+				.andExpect(content().string(containsString("sub01.html の fragment")));
 	}
 
 }

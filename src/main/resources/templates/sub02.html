@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>sub02</title>
+</head>
+<body>
+	<!--
+	  三角形の面積を計算する子画面。作りは sub01.html と同じ（th:fragment などの説明はそちらを参照）。
+	  他のテンプレートから ~{sub02 :: sub} と書くと、この div だけが取り込まれる。
+	  id は、送信の結果でこの div を丸ごと差し替えるときの目印（sub02.js が使う）。
+	-->
+	<div th:fragment="sub" id="sub02" class="sub-fragment">
+		<p>これは sub02.html の fragment（sub）です。三角形の面積を計算します。</p>
+
+		<div>
+			<!--
+			  type="number" step="any" … 数字だけを入力できる欄。step="any" で小数も入力できる
+			  （書かないと、ブラウザが整数以外を送信させてくれない）。
+			  id は、親の画面や sub01 の入力欄と重ならないように、自分で書いている。
+			-->
+			<form id="sub02Form" th:action="@{/sub02}" th:object="${sub02Form}" method="post">
+				<div class="field-name">底辺:</div>
+				<div class="field-input"><input type="number" step="any" id="tx_subBase" th:field="*{tx_base}" th:errorclass="input-error" /> cm</div>
+				<div class="field-error" th:if="${#fields.hasErrors('tx_base')}" th:errors="*{tx_base}">エラー</div>
+				<div class="field-name">高さ:</div>
+				<div class="field-input"><input type="number" step="any" id="tx_subHeight" th:field="*{tx_height}" th:errorclass="input-error" /> cm</div>
+				<div class="field-error" th:if="${#fields.hasErrors('tx_height')}" th:errors="*{tx_height}">エラー</div>
+				<div class="field-name">&nbsp;</div>
+				<div class="field-input"><button type="submit">面積の計算</button></div>
+				<!--
+				  面積の欄は最初から表示しておく。計算の前や入力エラーのときは
+				  model に sub02Area が無いので、中は空になる。
+				-->
+				<div class="field-name">面積:</div>
+				<div class="field-input"><textarea id="tx_subArea" rows="1" readonly th:text="${sub02Area}"></textarea> cm²</div>
+			</form>
+		</div>
+
+		<!-- 送信をページの移動なしで行い、返ってきた fragment でこの div を差し替えるスクリプト -->
+		<script th:src="@{/sub02.js}"></script>
+	</div>
+</body>
+</html>

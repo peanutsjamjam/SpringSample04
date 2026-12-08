@@ -21,7 +21,7 @@
 	--input-bg: #2d2d2d;    /* 入力欄・ボタンの背景 */
 	--border: #555555;      /* 入力欄・ボタンの枠線 */
 	--error: #ff8a80;       /* 入力エラー */
-	--message: #81c995;     /* 登録できたときなどのメッセージ */
+	--message: #81c995;     /* フルネームを作れたときなどのメッセージ */
 }
 
 body {
@@ -77,6 +77,21 @@ button {
 /* 入力エラーのある入力欄（th:errorclass で付く） */
 input.input-error {
 	border-color: var(--error);
+}
+
+/*
+ * 全体を四角い枠で囲む。
+ * div.sub-fragment … 子画面（fragment）の全体。
+ * main.main-frame  … 親の画面（test01、test02）の全体。子画面の枠は、この枠の中に入る。
+ * 「,」で並べると、同じ指定を両方に付けられる。
+ * padding … 枠線と中身の間の余白。
+ * margin  … 枠の上下の、ほかの部分との間隔。
+ */
+div.sub-fragment,
+main.main-frame {
+	border: 1px solid var(--border);
+	padding: 0.5em 1em;
+	margin: 1em 0;
 }
 
 /*
